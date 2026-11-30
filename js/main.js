@@ -27,7 +27,6 @@ const anchorLinks = document.querySelectorAll(
 
 anchorLinks.forEach((link) => {
     link.addEventListener("click", (event) => {
-
         const targetId = link.getAttribute("href");
 
         if (!targetId || targetId === "#") {
@@ -62,17 +61,13 @@ const galleryVideos = document.querySelectorAll(
 
 const videoObserver = new IntersectionObserver(
     (entries) => {
-
         entries.forEach((entry) => {
-
             if (entry.isIntersecting) {
                 entry.target.play().catch(() => {});
             } else {
                 entry.target.pause();
             }
-
         });
-
     },
     {
         threshold: 0.25
@@ -88,18 +83,18 @@ const musicTracks = document.querySelectorAll(
     ".track"
 );
 
+const youtubePlayer = document.querySelector(".youtube-player");
+const youtubeFallback = document.querySelector(".youtube-fallback");
+
 let currentVideoId = null;
 let youtubeTimeout = null;
 
 
 musicTracks.forEach((track) => {
-
     track.addEventListener("click", (event) => {
+        const videoId = track.dataset.videoId;
 
-        const videoId =
-            track.dataset.videoId;
-
-        if (!videoId) {
+        if (!videoId || typeof loadYouTubeVideo !== "function") {
             return;
         }
 
@@ -110,44 +105,42 @@ musicTracks.forEach((track) => {
         });
 
         track.classList.add("active");
+        currentVideoId = videoId;
 
         loadYouTubeVideo(videoId);
 
-        const player =
-            document.querySelector(".youtube-player");
-
-        player.scrollIntoView({
-            behavior: "smooth",
-            block: "center"
-        });
-
+        if (youtubePlayer) {
+            youtubePlayer.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+        }
     });
-
 });
 
 
-youtubePlayer.addEventListener(
-    "load",
-    () => {
+if (youtubePlayer) {
+    youtubePlayer.addEventListener(
+        "load",
+        () => {
+            clearTimeout(youtubeTimeout);
 
-        clearTimeout(youtubeTimeout);
+            if (!currentVideoId) {
+                return;
+            }
 
-        if (!currentVideoId) {
-            return;
+            if (youtubeFallback) {
+                youtubeFallback.classList.remove("visible");
+            }
         }
-
-        youtubeFallback.classList.remove("visible");
-
-    }
-);
+    );
+}
 
 
 window.addEventListener(
     "scroll",
     () => {
-
-        const header =
-            document.querySelector(".site-header");
+        const header = document.querySelector(".site-header");
 
         if (!header) {
             return;
@@ -158,7 +151,6 @@ window.addEventListener(
         } else {
             header.classList.remove("scrolled");
         }
-
     },
     {
         passive: true
