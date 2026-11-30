@@ -6,6 +6,10 @@
     <meta name="description" content="DJ BRAKSSSSS — DJ, artist, live performer and music enthusiast.">
     <meta name="theme-color" content="#111111">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
     <link rel="icon" type="image/svg+xml" href="assets/logo_brakss.svg">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
@@ -14,6 +18,8 @@
 </head>
 
 <body>
+    <div class="scroll-progress" aria-hidden="true"></div>
+
     <header class="site-header">
         <a href="#home" class="site-logo">BRAKSSSSS.</a>
 
@@ -75,7 +81,7 @@
                 </h2>
 
                 <div class="about-text reveal">
-                    <p>Brakssssss | Tanjung Balai Karimun 🇮🇩</p>
+                    <p class="about-origin">Brakssssss | Tanjung Balai Karimun 🇮🇩</p>
 
                     <p>
                         Exploring every genre, dropping fresh vibes,
@@ -287,7 +293,7 @@
                     <span class="event-date">2026</span>
 
                     <div class="event-name">
-                        <h3>Lacostal Cafe</h3>
+                        <h3>Lacoastal Cafe</h3>
                         <p>Lounge &amp; Cafe Session</p>
                     </div>
 
@@ -652,7 +658,7 @@
                 <div class="gallery-event-header reveal">
                     <div>
                         <span class="gallery-event-number">08</span>
-                        <h3>Lacostal Cafe</h3>
+                        <h3>Lacoastal Cafe</h3>
                     </div>
 
                     <span>2026 / CAFE SESSION</span>
@@ -667,9 +673,9 @@
                             loop
                             playsinline
                             preload="metadata"
-                            aria-label="DJ BRAKSSSSS performance at Lacostal Cafe"
+                            aria-label="DJ BRAKSSSSS performance at Lacoastal Cafe"
                         ></video>
-                        <figcaption class="video-label">LACOSTAL CAFE / LIVE</figcaption>
+                        <figcaption class="video-label">LACOASTAL CAFE / LIVE</figcaption>
                     </figure>
                 </div>
             </article>
@@ -710,7 +716,7 @@
                             <span class="rate-price">500</span>
                         </div>
 
-                        <div class="rate-item">
+                        <div class="rate-item rate-item--highlight">
                             <span class="rate-code">02</span>
                             <div class="rate-info">
                                 <h3>With Controller Set</h3>
@@ -769,13 +775,14 @@
                 <div class="booking-contacts reveal">
                     <a
                         href="https://www.instagram.com/alfandi__fandi/"
-                        class="contact-link"
+                        class="contact-link contact-link--primary"
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label="Instagram DJ BRAKSSSSS"
                     >
                         <i class="fa-brands fa-instagram"></i>
                         <span>@alfandi__fandi</span>
+                        <span class="contact-arrow" aria-hidden="true">↗</span>
                     </a>
 
                     <a
@@ -787,6 +794,7 @@
                     >
                         <i class="fa-brands fa-whatsapp"></i>
                         <span>081991452742</span>
+                        <span class="contact-arrow" aria-hidden="true">↗</span>
                     </a>
                 </div>
             </div>

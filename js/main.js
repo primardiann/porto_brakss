@@ -79,16 +79,63 @@ galleryVideos.forEach((video) => {
 });
 
 
-const musicTracks = document.querySelectorAll(
-    ".track"
+const navLinks = document.querySelectorAll('.site-nav a[href^="#"]');
+const trackedSections = Array.from(navLinks)
+    .map((link) => document.querySelector(link.getAttribute("href")))
+    .filter(Boolean);
+
+const sectionObserver = new IntersectionObserver(
+    (entries) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) {
+                return;
+            }
+
+            const activeId = `#${entry.target.id}`;
+            navLinks.forEach((link) => {
+                link.classList.toggle("active", link.getAttribute("href") === activeId);
+            });
+        });
+    },
+    {
+        rootMargin: "-35% 0px -50% 0px",
+        threshold: 0.01
+    }
 );
 
+trackedSections.forEach((section) => {
+    sectionObserver.observe(section);
+});
+
+
+const scrollProgressBar = document.querySelector(".scroll-progress");
+const siteHeader = document.querySelector(".site-header");
+
+const updateScrollEffects = () => {
+    const scrollY = window.scrollY;
+
+    if (siteHeader) {
+        siteHeader.classList.toggle("scrolled", scrollY > 30);
+    }
+
+    if (scrollProgressBar) {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? Math.min(Math.max(scrollY / docHeight, 0), 1) : 0;
+        scrollProgressBar.style.transform = `scaleX(${progress})`;
+    }
+};
+
+window.addEventListener("scroll", updateScrollEffects, { passive: true });
+window.addEventListener("resize", updateScrollEffects, { passive: true });
+updateScrollEffects();
+
+
+const musicTracks = document.querySelectorAll(".track");
 const youtubePlayer = document.querySelector(".youtube-player");
 const youtubeFallback = document.querySelector(".youtube-fallback");
 
 let currentVideoId = null;
 let youtubeTimeout = null;
-
 
 musicTracks.forEach((track) => {
     track.addEventListener("click", (event) => {
@@ -118,7 +165,6 @@ musicTracks.forEach((track) => {
     });
 });
 
-
 if (youtubePlayer) {
     youtubePlayer.addEventListener(
         "load",
@@ -135,24 +181,3 @@ if (youtubePlayer) {
         }
     );
 }
-
-
-window.addEventListener(
-    "scroll",
-    () => {
-        const header = document.querySelector(".site-header");
-
-        if (!header) {
-            return;
-        }
-
-        if (window.scrollY > 30) {
-            header.classList.add("scrolled");
-        } else {
-            header.classList.remove("scrolled");
-        }
-    },
-    {
-        passive: true
-    }
-);
