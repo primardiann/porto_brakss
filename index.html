@@ -3,25 +3,38 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="DJ BRAKSSSSS — DJ, artist, live performer and music enthusiast.">
-    <meta name="theme-color" content="#111111">
+    <meta name="description" content="DJ BRAKSSSSS — DJ, artist, live performer from Tanjung Balai Karimun. Mixes, events, rate card and booking.">
+    <meta name="theme-color" content="#0d0d0d">
+
+    <meta property="og:title" content="BRAKSSSSS. — DJ / Artist">
+    <meta property="og:description" content="Exploring every genre, dropping fresh vibes, and sharing the love for music.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="assets/images/cover.jpeg">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
-    <link rel="icon" type="image/svg+xml" href="assets/logo_brakss.svg">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="preload" as="image" href="assets/images/cover.jpeg" fetchpriority="high">
 
-    <title>BRAKSS.</title>
+    <link rel="icon" type="image/png" href="assets/images/logo.png">
+    <link rel="apple-touch-icon" href="assets/images/logo.png">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"></noscript>
+
+    <title>BRAKSSSSS. — DJ / Artist</title>
 </head>
 
 <body>
     <div class="scroll-progress" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
 
     <header class="site-header">
-        <a href="#home" class="site-logo">BRAKSSSSS.</a>
+        <a href="#home" class="site-logo" aria-label="BRAKSSSSS home">
+            <img src="assets/images/logo.png" alt="" class="site-logo-img" width="40" height="40" decoding="async">
+            <span class="site-logo-text">BRAKSSSSS.</span>
+        </a>
 
         <nav class="site-nav" aria-label="Main navigation">
             <a href="#about">About</a>
@@ -31,8 +44,32 @@
             <a href="#rate-riders">Rate &amp; Riders</a>
         </nav>
 
-        <a href="#booking" class="header-book">Book Me</a>
+        <div class="header-actions">
+            <a href="#booking" class="header-book">Book Me</a>
+            <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+                <span></span>
+                <span></span>
+            </button>
+        </div>
     </header>
+
+    <!-- Mobile menu -->
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+        <nav aria-label="Mobile navigation">
+            <a href="#about"><span>01</span>About</a>
+            <a href="#music"><span>02</span>Music</a>
+            <a href="#events"><span>03</span>Events</a>
+            <a href="#gallery"><span>04</span>Gallery</a>
+            <a href="#rate-riders"><span>05</span>Rate &amp; Riders</a>
+            <a href="#booking"><span>06</span>Booking</a>
+        </nav>
+
+        <div class="mobile-menu-footer">
+            <a href="https://www.instagram.com/brakss_/" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="https://on.soundcloud.com/fEurUOSE85IjKuMJTL" target="_blank" rel="noopener noreferrer">SoundCloud</a>
+            <a href="https://www.youtube.com/@brakssssssssss" target="_blank" rel="noopener noreferrer">YouTube</a>
+        </div>
+    </div>
 
     <main>
         <!-- Hero -->
@@ -54,9 +91,14 @@
                         and sharing the love for music.
                     </p>
 
-                    <a href="#gallery" class="hero-link">
-                        Explore <span aria-hidden="true">↓</span>
-                    </a>
+                    <div class="hero-actions">
+                        <a href="#music" class="hero-link hero-link--solid">
+                            Listen <span aria-hidden="true">▶</span>
+                        </a>
+                        <a href="#gallery" class="hero-link">
+                            Explore <span aria-hidden="true">↓</span>
+                        </a>
+                    </div>
                 </div>
             </div>
 
@@ -65,6 +107,14 @@
                 <div class="scroll-line"></div>
             </div>
         </section>
+
+        <!-- Marquee -->
+        <div class="marquee" aria-hidden="true">
+            <div class="marquee-track">
+                <span>AMAPIANO</span><i>✦</i><span>MIAMI BASS</span><i>✦</i><span>OPEN FORMAT</span><i>✦</i><span>LIVE SET</span><i>✦</i><span>KARIMUN</span><i>✦</i>
+                <span>AMAPIANO</span><i>✦</i><span>MIAMI BASS</span><i>✦</i><span>OPEN FORMAT</span><i>✦</i><span>LIVE SET</span><i>✦</i><span>KARIMUN</span><i>✦</i>
+            </div>
+        </div>
 
         <!-- About -->
         <section class="about section" id="about">
@@ -88,6 +138,12 @@
                         and sharing the love for music. Stay tuned
                         and enjoy the music! 🎧🔥
                     </p>
+
+                    <div class="about-stats">
+                        <div><strong>8+</strong><span>Events</span></div>
+                        <div><strong>4</strong><span>Mixes</span></div>
+                        <div><strong>∞</strong><span>Genres</span></div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -111,81 +167,73 @@
                 </p>
             </div>
 
+            <!-- SoundCloud -->
+            <div class="soundcloud reveal" id="soundcloud">
+                <div class="soundcloud-info">
+                    <span class="soundcloud-tag"><i class="fa-brands fa-soundcloud" aria-hidden="true"></i> SOUNDCLOUD</span>
+                    <h3>Stream on SoundCloud</h3>
+                    <p>Tap play to load the player. Nothing heavy loads until you ask for it.</p>
+
+                    <div class="soundcloud-buttons">
+                        <button class="btn btn--solid" type="button" id="soundcloud-load">
+                            <span>Load Player</span> <span aria-hidden="true">▶</span>
+                        </button>
+                        <a class="btn" href="https://on.soundcloud.com/fEurUOSE85IjKuMJTL" target="_blank" rel="noopener noreferrer">
+                            Open in SoundCloud <span aria-hidden="true">↗</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="soundcloud-embed" id="soundcloud-embed" data-src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fon.soundcloud.com%2FfEurUOSE85IjKuMJTL&color=%23f4f2ed&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=false">
+                    <div class="soundcloud-bars" aria-hidden="true">
+                        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                </div>
+            </div>
+
             <div class="music-player reveal">
                 <div class="music-caption">
                     <span>FEATURED MIXES</span>
-                    <p>A curated selection of BRAKSSSSS mixes.</p>
+                    <p>A curated selection of BRAKSSSSS mixes on YouTube.</p>
                 </div>
 
                 <div class="track-list">
-                    <a
-                        class="track"
-                        href="https://www.youtube.com/watch?v=sIiS4-tarsw"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="Listen to Miami Bass Indonesia Vol 4 on YouTube"
-                    >
+                    <a class="track" href="https://www.youtube.com/watch?v=sIiS4-tarsw" target="_blank" rel="noopener noreferrer" aria-label="Listen to Miami Bass Indonesia Vol 4 on YouTube">
                         <span class="track-number">01</span>
-
                         <div class="track-info">
                             <h3>MIAMI BASS INDONESIA</h3>
                             <p>KASIH ABA ABA, DOA, MY MINE GUEH, FOLDED</p>
                         </div>
-
                         <span class="track-volume">VOL 4</span>
                         <span class="track-action">LISTEN ↗</span>
                     </a>
 
-                    <a
-                        class="track"
-                        href="https://www.youtube.com/watch?v=7Jo71jQ7ZPU"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="Listen to Amapiano Hits Indo Vol 3 on YouTube"
-                    >
+                    <a class="track" href="https://www.youtube.com/watch?v=7Jo71jQ7ZPU" target="_blank" rel="noopener noreferrer" aria-label="Listen to Amapiano Hits Indo Vol 3 on YouTube">
                         <span class="track-number">02</span>
-
                         <div class="track-info">
                             <h3>AMAPIANO HITS INDO</h3>
                             <p>PAMUNGKAS, HINDIA, JUICY LUICY</p>
                         </div>
-
                         <span class="track-volume">VOL 3</span>
                         <span class="track-action">LISTEN ↗</span>
                     </a>
 
-                    <a
-                        class="track"
-                        href="https://www.youtube.com/watch?v=zl_b3bSR-mw"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="Listen to Amapiano Indonesia Timur Hits Vol 2 on YouTube"
-                    >
+                    <a class="track" href="https://www.youtube.com/watch?v=zl_b3bSR-mw" target="_blank" rel="noopener noreferrer" aria-label="Listen to Amapiano Indonesia Timur Hits Vol 2 on YouTube">
                         <span class="track-number">03</span>
-
                         <div class="track-info">
                             <h3>AMAPIANO INDONESIA-TIMUR HITS</h3>
                             <p>SIALAN, CURI CURI PANDANG, CINDAI</p>
                         </div>
-
                         <span class="track-volume">VOL 2</span>
                         <span class="track-action">LISTEN ↗</span>
                     </a>
 
-                    <a
-                        class="track"
-                        href="https://www.youtube.com/watch?v=5Dc82qM870A"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="Listen to Amapiano Mix Hits Vol 1 on YouTube"
-                    >
+                    <a class="track" href="https://www.youtube.com/watch?v=5Dc82qM870A" target="_blank" rel="noopener noreferrer" aria-label="Listen to Amapiano Mix Hits Vol 1 on YouTube">
                         <span class="track-number">04</span>
-
                         <div class="track-info">
                             <h3>AMAPIANO MIX HITS</h3>
                             <p>CLOSER, LOVE, FOLDED</p>
                         </div>
-
                         <span class="track-volume">VOL 1</span>
                         <span class="track-action">LISTEN ↗</span>
                     </a>
@@ -214,89 +262,73 @@
             <div class="event-list">
                 <a href="#kwm" class="event reveal">
                     <span class="event-date">2026</span>
-
                     <div class="event-name">
                         <h3>Mini Karimun Weekend Market</h3>
                         <p>Live Performance</p>
                     </div>
-
                     <span class="event-arrow" aria-hidden="true">↗</span>
                 </a>
 
                 <a href="#kwm-vol3" class="event reveal">
                     <span class="event-date">2026</span>
-
                     <div class="event-name">
                         <h3>Karimun Weekend Market Vol 3</h3>
                         <p>Live Performance</p>
                     </div>
-
                     <span class="event-arrow" aria-hidden="true">↗</span>
                 </a>
 
                 <a href="#mabogram" class="event reveal">
                     <span class="event-date">2026</span>
-
                     <div class="event-name">
                         <h3>Mabogram</h3>
                         <p>Live Performance</p>
                     </div>
-
                     <span class="event-arrow" aria-hidden="true">↗</span>
                 </a>
 
                 <a href="#minispace" class="event reveal">
                     <span class="event-date">2026</span>
-
                     <div class="event-name">
                         <h3>Minispace Coffee</h3>
                         <p>Live Performance</p>
                     </div>
-
                     <span class="event-arrow" aria-hidden="true">↗</span>
                 </a>
 
                 <a href="#silkroad-tavern" class="event reveal">
                     <span class="event-date">2026</span>
-
                     <div class="event-name">
                         <h3>Silkroad Tavern Indonesia</h3>
                         <p>Night Set · 2 Videos &amp; 2 Photos</p>
                     </div>
-
                     <span class="event-arrow" aria-hidden="true">↗</span>
                 </a>
 
                 <a href="#karimun-run" class="event reveal">
                     <span class="event-date">2026</span>
-
                     <div class="event-name">
                         <h3>Ini Karimun Run</h3>
                         <p>Street Run Vibes · 2 Photos</p>
                     </div>
-
                     <span class="event-arrow" aria-hidden="true">↗</span>
                 </a>
 
                 <a href="#wedding-party" class="event reveal">
                     <span class="event-date">2026</span>
-
                     <div class="event-name">
                         <h3>Wedding Party</h3>
                         <p>Private Celebration · Live Set</p>
                     </div>
-
                     <span class="event-arrow" aria-hidden="true">↗</span>
                 </a>
 
                 <a href="#lacostal-cafe" class="event reveal">
                     <span class="event-date">2026</span>
-
                     <div class="event-name">
                         <h3>Lacoastal Cafe</h3>
                         <p>Lounge &amp; Cafe Session</p>
                     </div>
-
                     <span class="event-arrow" aria-hidden="true">↗</span>
                 </a>
             </div>
@@ -320,361 +352,205 @@
                 </p>
             </div>
 
-            <!-- Event 1: 3 photos + 2 videos -->
+            <!-- Event 1 -->
             <article class="gallery-event" id="kwm">
                 <div class="gallery-event-header reveal">
                     <div>
                         <span class="gallery-event-number">01</span>
                         <h3>Mini Karimun Weekend Market</h3>
                     </div>
-
                     <span>2026 / LIVE PERFORMANCE</span>
                 </div>
 
                 <div class="media-grid media-grid--five">
                     <figure class="media-item reveal">
-                        <img
-                            src="assets/images/kwm_3.jpg"
-                            alt="DJ BRAKSSSSS performing at Mini Karimun Weekend Market"
-                            loading="lazy"
-                            decoding="async"
-                        >
-                        <figcaption class="media-overlay">
-                            <span>KWM / PERFORMANCE</span>
-                        </figcaption>
+                        <img src="assets/images/kwm_3.jpg" alt="DJ BRAKSSSSS performing at Mini Karimun Weekend Market" loading="lazy" decoding="async">
+                        <figcaption class="media-overlay"><span>KWM / PERFORMANCE</span></figcaption>
                     </figure>
 
                     <figure class="media-item media-item--video reveal">
-                        <video
-                            src="assets/videos/kwm_1.mp4"
-                            autoplay
-                            muted
-                            loop
-                            playsinline
-                            preload="metadata"
-                            aria-label="Live DJ performance at Mini Karimun Weekend Market"
-                        ></video>
+                        <video src="assets/videos/kwm_1.mp4" muted loop playsinline preload="none" aria-label="Live DJ performance at Mini Karimun Weekend Market"></video>
                         <figcaption class="video-label">KWM / LIVE</figcaption>
                     </figure>
 
                     <figure class="media-item media-item--video reveal">
-                        <video
-                            src="assets/videos/kwm_2.mp4"
-                            autoplay
-                            muted
-                            loop
-                            playsinline
-                            preload="metadata"
-                            aria-label="Live event video at Mini Karimun Weekend Market"
-                        ></video>
+                        <video src="assets/videos/kwm_2.mp4" muted loop playsinline preload="none" aria-label="Live event video at Mini Karimun Weekend Market"></video>
                         <figcaption class="video-label">KWM / LIVE</figcaption>
                     </figure>
 
                     <figure class="media-item reveal">
-                        <img
-                            src="assets/images/kwm_1.jpg"
-                            alt="DJ BRAKSSSSS live set at Mini Karimun Weekend Market"
-                            loading="lazy"
-                            decoding="async"
-                        >
-                        <figcaption class="media-overlay">
-                            <span>KWM / LIVE SET</span>
-                        </figcaption>
+                        <img src="assets/images/kwm_1.jpg" alt="DJ BRAKSSSSS live set at Mini Karimun Weekend Market" loading="lazy" decoding="async">
+                        <figcaption class="media-overlay"><span>KWM / LIVE SET</span></figcaption>
                     </figure>
 
                     <figure class="media-item reveal">
-                        <img
-                            src="assets/images/kwm_2.jpg"
-                            alt="Event moment at Mini Karimun Weekend Market"
-                            loading="lazy"
-                            decoding="async"
-                        >
-                        <figcaption class="media-overlay">
-                            <span>KWM / EVENT</span>
-                        </figcaption>
+                        <img src="assets/images/kwm_2.jpg" alt="Event moment at Mini Karimun Weekend Market" loading="lazy" decoding="async">
+                        <figcaption class="media-overlay"><span>KWM / EVENT</span></figcaption>
                     </figure>
                 </div>
             </article>
 
-            <!-- Event 2: 1 photo + 2 videos -->
+            <!-- Event 2 -->
             <article class="gallery-event" id="kwm-vol3">
                 <div class="gallery-event-header reveal">
                     <div>
                         <span class="gallery-event-number">02</span>
                         <h3>Karimun Weekend Market Vol 3</h3>
                     </div>
-
                     <span>2026 / LIVE PERFORMANCE</span>
                 </div>
 
                 <div class="media-grid media-grid--three">
                     <figure class="media-item reveal">
-                        <img
-                            src="assets/images/kwm_vol3.png"
-                            alt="DJ BRAKSSSSS at Karimun Weekend Market Vol 3"
-                            loading="lazy"
-                            decoding="async"
-                        >
-                        <figcaption class="media-overlay">
-                            <span>KWM VOL 3</span>
-                        </figcaption>
+                        <img src="assets/images/kwm_vol3.png" alt="DJ BRAKSSSSS at Karimun Weekend Market Vol 3" loading="lazy" decoding="async">
+                        <figcaption class="media-overlay"><span>KWM VOL 3</span></figcaption>
                     </figure>
 
                     <figure class="media-item media-item--video reveal">
-                        <video
-                            src="assets/videos/kwm_vol3_1.MP4"
-                            autoplay
-                            muted
-                            loop
-                            playsinline
-                            preload="metadata"
-                            aria-label="Live performance at Karimun Weekend Market Vol 3"
-                        ></video>
+                        <video src="assets/videos/kwm_vol3_1.MP4" muted loop playsinline preload="none" aria-label="Live performance at Karimun Weekend Market Vol 3"></video>
                         <figcaption class="video-label">KWM VOL 3 / LIVE</figcaption>
                     </figure>
 
                     <figure class="media-item media-item--video reveal">
-                        <video
-                            src="assets/videos/kwm_vol3_vid.mp4"
-                            autoplay
-                            muted
-                            loop
-                            playsinline
-                            preload="metadata"
-                            aria-label="Live performance at Karimun Weekend Market Vol 3"
-                        ></video>
+                        <video src="assets/videos/kwm_vol3_vid.mp4" muted loop playsinline preload="none" aria-label="Live performance at Karimun Weekend Market Vol 3"></video>
                         <figcaption class="video-label">KWM VOL 3 / LIVE</figcaption>
                     </figure>
                 </div>
             </article>
 
-            <!-- Event 3: 3 photos -->
+            <!-- Event 3 -->
             <article class="gallery-event" id="mabogram">
                 <div class="gallery-event-header reveal">
                     <div>
                         <span class="gallery-event-number">03</span>
                         <h3>Mabogram</h3>
                     </div>
-
                     <span>2026 / LIVE PERFORMANCE</span>
                 </div>
 
                 <div class="media-grid media-grid--three">
                     <figure class="media-item reveal">
-                        <img
-                            src="assets/images/mabogram.jpeg"
-                            alt="DJ BRAKSSSSS at Mabogram"
-                            loading="lazy"
-                            decoding="async"
-                        >
-                        <figcaption class="media-overlay">
-                            <span>MABOGRAM</span>
-                        </figcaption>
+                        <img src="assets/images/mabogram.jpeg" alt="DJ BRAKSSSSS at Mabogram" loading="lazy" decoding="async">
+                        <figcaption class="media-overlay"><span>MABOGRAM</span></figcaption>
                     </figure>
 
                     <figure class="media-item reveal">
-                        <img
-                            src="assets/images/mabogram_2.jpeg"
-                            alt="DJ BRAKSSSSS performing at Mabogram"
-                            loading="lazy"
-                            decoding="async"
-                        >
-                        <figcaption class="media-overlay">
-                            <span>MABOGRAM / LIVE</span>
-                        </figcaption>
+                        <img src="assets/images/mabogram_2.jpeg" alt="DJ BRAKSSSSS performing at Mabogram" loading="lazy" decoding="async">
+                        <figcaption class="media-overlay"><span>MABOGRAM / LIVE</span></figcaption>
                     </figure>
 
                     <figure class="media-item reveal">
-                        <img
-                            src="assets/images/mabogram_3.jpeg"
-                            alt="Mabogram live event moment"
-                            loading="lazy"
-                            decoding="async"
-                        >
-                        <figcaption class="media-overlay">
-                            <span>MABOGRAM / EVENT</span>
-                        </figcaption>
+                        <img src="assets/images/mabogram_3.jpeg" alt="Mabogram live event moment" loading="lazy" decoding="async">
+                        <figcaption class="media-overlay"><span>MABOGRAM / EVENT</span></figcaption>
                     </figure>
                 </div>
             </article>
 
-            <!-- Event 4: 1 photo -->
+            <!-- Event 4 -->
             <article class="gallery-event" id="minispace">
                 <div class="gallery-event-header reveal">
                     <div>
                         <span class="gallery-event-number">04</span>
                         <h3>Minispace Coffee</h3>
                     </div>
-
                     <span>2026 / LIVE PERFORMANCE</span>
                 </div>
 
                 <div class="media-grid media-grid--single">
                     <figure class="media-item reveal">
-                        <img
-                            src="assets/images/minispace.jpeg"
-                            alt="DJ BRAKSSSSS performing at Minispace Coffee"
-                            loading="lazy"
-                            decoding="async"
-                        >
-                        <figcaption class="media-overlay">
-                            <span>MINISPACE COFFEE</span>
-                        </figcaption>
+                        <img src="assets/images/minispace.jpeg" alt="DJ BRAKSSSSS performing at Minispace Coffee" loading="lazy" decoding="async">
+                        <figcaption class="media-overlay"><span>MINISPACE COFFEE</span></figcaption>
                     </figure>
                 </div>
             </article>
 
-            <!-- Event 5: 2 videos + 2 photos -->
+            <!-- Event 5 -->
             <article class="gallery-event" id="silkroad-tavern">
                 <div class="gallery-event-header reveal">
                     <div>
                         <span class="gallery-event-number">05</span>
                         <h3>Silkroad Tavern Indonesia</h3>
                     </div>
-
                     <span>2026 / NIGHT SET</span>
                 </div>
 
                 <div class="media-grid media-grid--four">
                     <figure class="media-item media-item--video reveal">
-                        <video
-                            src="assets/videos/silkroad_tavern.MP4"
-                            autoplay
-                            muted
-                            loop
-                            playsinline
-                            preload="metadata"
-                            aria-label="DJ BRAKSSSSS live video at Silkroad Tavern Indonesia"
-                        ></video>
+                        <video src="assets/videos/silkroad_tavern.MP4" muted loop playsinline preload="none" aria-label="DJ BRAKSSSSS live video at Silkroad Tavern Indonesia"></video>
                         <figcaption class="video-label">SILKROAD / LIVE 01</figcaption>
                     </figure>
 
                     <figure class="media-item reveal">
-                        <img
-                            src="assets/images/silkroad_tavern.jpeg"
-                            alt="DJ BRAKSSSSS performing at Silkroad Tavern Indonesia"
-                            loading="lazy"
-                            decoding="async"
-                        >
-                        <figcaption class="media-overlay">
-                            <span>SILKROAD / NIGHT</span>
-                        </figcaption>
+                        <img src="assets/images/silkroad_tavern.jpeg" alt="DJ BRAKSSSSS performing at Silkroad Tavern Indonesia" loading="lazy" decoding="async">
+                        <figcaption class="media-overlay"><span>SILKROAD / NIGHT</span></figcaption>
                     </figure>
 
                     <figure class="media-item media-item--video reveal">
-                        <video
-                            src="assets/videos/silkroad_tavern_2.MP4"
-                            autoplay
-                            muted
-                            loop
-                            playsinline
-                            preload="metadata"
-                            aria-label="Second live performance video at Silkroad Tavern Indonesia"
-                        ></video>
+                        <video src="assets/videos/silkroad_tavern_2.MP4" muted loop playsinline preload="none" aria-label="Second live performance video at Silkroad Tavern Indonesia"></video>
                         <figcaption class="video-label">SILKROAD / LIVE 02</figcaption>
                     </figure>
 
                     <figure class="media-item reveal">
-                        <img
-                            src="assets/images/silkroad_tavern_2.jpeg"
-                            alt="Crowd and stage moment at Silkroad Tavern Indonesia"
-                            loading="lazy"
-                            decoding="async"
-                        >
-                        <figcaption class="media-overlay">
-                            <span>SILKROAD / CROWD</span>
-                        </figcaption>
+                        <img src="assets/images/silkroad_tavern_2.jpeg" alt="Crowd and stage moment at Silkroad Tavern Indonesia" loading="lazy" decoding="async">
+                        <figcaption class="media-overlay"><span>SILKROAD / CROWD</span></figcaption>
                     </figure>
                 </div>
             </article>
 
-            <!-- Event 6: 2 photos -->
+            <!-- Event 6 -->
             <article class="gallery-event" id="karimun-run">
                 <div class="gallery-event-header reveal">
                     <div>
                         <span class="gallery-event-number">06</span>
                         <h3>Ini Karimun Run</h3>
                     </div>
-
                     <span>2026 / RUN SESSION</span>
                 </div>
 
                 <div class="media-grid media-grid--two">
                     <figure class="media-item reveal">
-                        <img
-                            src="assets/images/karimun_run.JPEG"
-                            alt="DJ BRAKSSSSS at Ini Karimun Run"
-                            loading="lazy"
-                            decoding="async"
-                        >
-                        <figcaption class="media-overlay">
-                            <span>KARIMUN RUN / 01</span>
-                        </figcaption>
+                        <img src="assets/images/karimun_run.JPEG" alt="DJ BRAKSSSSS at Ini Karimun Run" loading="lazy" decoding="async">
+                        <figcaption class="media-overlay"><span>KARIMUN RUN / 01</span></figcaption>
                     </figure>
 
                     <figure class="media-item reveal">
-                        <img
-                            src="assets/images/karimun_run_2.JPEG"
-                            alt="Energy and runners moment at Ini Karimun Run"
-                            loading="lazy"
-                            decoding="async"
-                        >
-                        <figcaption class="media-overlay">
-                            <span>KARIMUN RUN / 02</span>
-                        </figcaption>
+                        <img src="assets/images/karimun_run_2.JPEG" alt="Energy and runners moment at Ini Karimun Run" loading="lazy" decoding="async">
+                        <figcaption class="media-overlay"><span>KARIMUN RUN / 02</span></figcaption>
                     </figure>
                 </div>
             </article>
 
-            <!-- Event 7: 1 video -->
+            <!-- Event 7 -->
             <article class="gallery-event" id="wedding-party">
                 <div class="gallery-event-header reveal">
                     <div>
                         <span class="gallery-event-number">07</span>
                         <h3>Wedding Party</h3>
                     </div>
-
                     <span>2026 / PRIVATE CELEBRATION</span>
                 </div>
 
                 <div class="media-grid media-grid--single">
                     <figure class="media-item media-item--video reveal">
-                        <video
-                            src="assets/videos/wedding_party.MP4"
-                            autoplay
-                            muted
-                            loop
-                            playsinline
-                            preload="metadata"
-                            aria-label="DJ BRAKSSSSS live set at Wedding Party"
-                        ></video>
+                        <video src="assets/videos/wedding_party.MP4" muted loop playsinline preload="none" aria-label="DJ BRAKSSSSS live set at Wedding Party"></video>
                         <figcaption class="video-label">WEDDING PARTY / LIVE</figcaption>
                     </figure>
                 </div>
             </article>
 
-            <!-- Event 8: 1 video -->
+            <!-- Event 8 -->
             <article class="gallery-event" id="lacostal-cafe">
                 <div class="gallery-event-header reveal">
                     <div>
                         <span class="gallery-event-number">08</span>
                         <h3>Lacoastal Cafe</h3>
                     </div>
-
                     <span>2026 / CAFE SESSION</span>
                 </div>
 
                 <div class="media-grid media-grid--single">
                     <figure class="media-item media-item--video reveal">
-                        <video
-                            src="assets/videos/lacostal.MP4"
-                            autoplay
-                            muted
-                            loop
-                            playsinline
-                            preload="metadata"
-                            aria-label="DJ BRAKSSSSS performance at Lacoastal Cafe"
-                        ></video>
+                        <video src="assets/videos/lacostal.MP4" muted loop playsinline preload="none" aria-label="DJ BRAKSSSSS performance at Lacoastal Cafe"></video>
                         <figcaption class="video-label">LACOASTAL CAFE / LIVE</figcaption>
                     </figure>
                 </div>
@@ -717,6 +593,7 @@
                         </div>
 
                         <div class="rate-item rate-item--highlight">
+                            <span class="rate-badge">POPULAR</span>
                             <span class="rate-code">02</span>
                             <div class="rate-info">
                                 <h3>With Controller Set</h3>
@@ -741,14 +618,8 @@
                         </div>
 
                         <ul class="riders-items">
-                            <li>
-                                <span>01</span>
-                                <strong>1x Americano</strong>
-                            </li>
-                            <li>
-                                <span>02</span>
-                                <strong>2x Bottle Mineral Water</strong>
-                            </li>
+                            <li><span>01</span><strong>1x Americano</strong></li>
+                            <li><span>02</span><strong>2x Bottle Mineral Water</strong></li>
                         </ul>
                     </div>
                 </div>
@@ -773,27 +644,21 @@
                 </p>
 
                 <div class="booking-contacts reveal">
-                    <a
-                        href="https://www.instagram.com/brakss_/"
-                        class="contact-link contact-link--primary"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="Instagram DJ BRAKSSSSS"
-                    >
+                    <a href="https://wa.me/6281991452742?text=Hi%20BRAKSSSSS%2C%20I%27d%20like%20to%20book%20you%20for%20an%20event." class="contact-link contact-link--primary" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp DJ BRAKSSSSS">
+                        <i class="fa-brands fa-whatsapp"></i>
+                        <span>081991452742</span>
+                        <span class="contact-arrow" aria-hidden="true">↗</span>
+                    </a>
+
+                    <a href="https://www.instagram.com/brakss_/" class="contact-link" target="_blank" rel="noopener noreferrer" aria-label="Instagram DJ BRAKSSSSS">
                         <i class="fa-brands fa-instagram"></i>
                         <span>@brakss_</span>
                         <span class="contact-arrow" aria-hidden="true">↗</span>
                     </a>
 
-                    <a
-                        href="https://wa.me/6281991452742"
-                        class="contact-link"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="WhatsApp DJ BRAKSSSSS"
-                    >
-                        <i class="fa-brands fa-whatsapp"></i>
-                        <span>081991452742</span>
+                    <a href="https://on.soundcloud.com/fEurUOSE85IjKuMJTL" class="contact-link" target="_blank" rel="noopener noreferrer" aria-label="SoundCloud DJ BRAKSSSSS">
+                        <i class="fa-brands fa-soundcloud"></i>
+                        <span>SoundCloud</span>
                         <span class="contact-arrow" aria-hidden="true">↗</span>
                     </a>
                 </div>
@@ -803,7 +668,10 @@
 
     <footer class="site-footer">
         <div class="footer-top">
-            <div class="footer-brand">BRAKSSSSS.</div>
+            <div class="footer-brand">
+                <img src="assets/images/logo.png" alt="" class="footer-logo" width="64" height="64" loading="lazy" decoding="async">
+                <span>BRAKSSSSS.</span>
+            </div>
             <div class="footer-role">DJ / ARTIST</div>
         </div>
 
@@ -811,32 +679,17 @@
             <span>© 2026 DJ BRAKSSSSS</span>
 
             <div class="footer-social">
-                <a
-                    href="https://www.instagram.com/brakss_/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    Instagram
-                </a>
-
-                <a
-                    href="https://wa.me/6281991452742"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    WhatsApp
-                </a>
-
-                <a
-                    href="https://www.youtube.com/@brakssssssssss"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    YouTube
-                </a>
+                <a href="https://www.instagram.com/brakss_/" target="_blank" rel="noopener noreferrer">Instagram</a>
+                <a href="https://on.soundcloud.com/fEurUOSE85IjKuMJTL" target="_blank" rel="noopener noreferrer">SoundCloud</a>
+                <a href="https://wa.me/6281991452742" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                <a href="https://www.youtube.com/@brakssssssssss" target="_blank" rel="noopener noreferrer">YouTube</a>
             </div>
         </div>
     </footer>
+
+    <a href="https://wa.me/6281991452742?text=Hi%20BRAKSSSSS%2C%20I%27d%20like%20to%20book%20you%20for%20an%20event." class="fab-whatsapp" target="_blank" rel="noopener noreferrer" aria-label="Book via WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
 
     <script src="js/main.js" defer></script>
 </body>
