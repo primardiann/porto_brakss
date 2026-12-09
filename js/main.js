@@ -22,7 +22,7 @@
                     observer.unobserve(entry.target);
                 });
             },
-            { threshold: 0.12 }
+            { threshold: 0.1 }
         );
 
         revealElements.forEach((element) => revealObserver.observe(element));
@@ -59,7 +59,7 @@
             }
         });
 
-        window.matchMedia("(min-width: 769px)").addEventListener("change", (event) => {
+        window.matchMedia("(min-width: 821px)").addEventListener("change", (event) => {
             if (event.matches) {
                 setMenu(false);
             }
@@ -67,7 +67,7 @@
     }
 
     /* ---------------------------------------------------------
-       Smooth anchors (closes the mobile menu too)
+       Smooth anchors (also closes the mobile menu)
     --------------------------------------------------------- */
     document.querySelectorAll('a[href^="#"]').forEach((link) => {
         link.addEventListener("click", (event) => {
@@ -86,7 +86,6 @@
             event.preventDefault();
             setMenu(false);
 
-            // Wait one frame so body scroll is unlocked before scrolling.
             requestAnimationFrame(() => {
                 target.scrollIntoView({
                     behavior: prefersReducedMotion ? "auto" : "smooth",
@@ -99,8 +98,7 @@
     });
 
     /* ---------------------------------------------------------
-       Gallery videos: load only when near the viewport,
-       play when visible, pause when not.
+       Gallery videos: nothing downloads until close to viewport
     --------------------------------------------------------- */
     const galleryVideos = document.querySelectorAll(".media-item video");
 
@@ -112,7 +110,6 @@
         });
 
         if (saveData || prefersReducedMotion) {
-            // Respect data saver / reduced motion: let the visitor tap to play.
             video.controls = true;
             video.removeAttribute("loop");
         }
@@ -137,7 +134,6 @@
         galleryVideos.forEach((video) => videoObserver.observe(video));
     }
 
-    // Pause everything when the tab is hidden.
     document.addEventListener("visibilitychange", () => {
         if (document.hidden) {
             galleryVideos.forEach((video) => video.pause());
@@ -145,10 +141,11 @@
     });
 
     /* ---------------------------------------------------------
-       SoundCloud: load the iframe only on demand
+       SoundCloud: iframe only loads on demand
     --------------------------------------------------------- */
     const soundcloudButton = document.getElementById("soundcloud-load");
     const soundcloudEmbed = document.getElementById("soundcloud-embed");
+    const deck = document.getElementById("soundcloud");
 
     const loadSoundcloud = () => {
         if (!soundcloudEmbed || soundcloudEmbed.classList.contains("loaded")) {
@@ -166,8 +163,12 @@
         soundcloudEmbed.appendChild(iframe);
         soundcloudEmbed.classList.add("loaded");
 
+        if (deck) {
+            deck.classList.add("playing");
+        }
+
         if (soundcloudButton) {
-            soundcloudButton.querySelector("span").textContent = "Player Loaded";
+            soundcloudButton.querySelector("span").textContent = "Player loaded";
             soundcloudButton.disabled = true;
         }
     };
@@ -177,7 +178,7 @@
     }
 
     /* ---------------------------------------------------------
-       Logo fallback: if logo.png is missing, show the text only
+       Logo fallback: hide <img> if logo.png is missing
     --------------------------------------------------------- */
     document.querySelectorAll(".site-logo-img, .footer-logo").forEach((img) => {
         const hide = () => {
@@ -214,18 +215,17 @@
                     });
                 });
             },
-            { rootMargin: "-35% 0px -50% 0px", threshold: 0.01 }
+            { rootMargin: "-40% 0px -50% 0px", threshold: 0.01 }
         );
 
         trackedSections.forEach((section) => sectionObserver.observe(section));
     }
 
     /* ---------------------------------------------------------
-       Scroll effects: progress bar, header, hero parallax, FAB
+       Scroll effects: progress bar, header, FAB
     --------------------------------------------------------- */
     const scrollProgressBar = document.querySelector(".scroll-progress");
     const siteHeader = document.querySelector(".site-header");
-    const heroBackground = document.querySelector(".hero-background");
     const fab = document.querySelector(".fab-whatsapp");
 
     let ticking = false;
@@ -241,10 +241,6 @@
             const docHeight = document.documentElement.scrollHeight - window.innerHeight;
             const progress = docHeight > 0 ? Math.min(Math.max(scrollY / docHeight, 0), 1) : 0;
             scrollProgressBar.style.transform = `scaleX(${progress})`;
-        }
-
-        if (heroBackground && !prefersReducedMotion && scrollY < window.innerHeight * 1.2) {
-            heroBackground.style.setProperty("--parallax", `${scrollY * 0.18}px`);
         }
 
         if (fab) {
